@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brinquedoteca — Cadastro</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --card2:#0f1730;
+      --text:#e8ecff;
+      --muted:#a9b3d6;
+      --accent:#6aa6ff;
+      --danger:#ff5d6c;
+      --ok:#47d18a;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --radius2:22px;
+      --gap:14px;
+      font-synthesis-weight:none;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+      background: radial-gradient(1000px 600px at 20% 0%, rgba(106,166,255,.20), transparent 60%),
+                  radial-gradient(900px 550px at 100% 20%, rgba(71,209,138,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.25;
+      min-height:100vh;
+    }
+
+    header{
+      padding: 22px 16px 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .titleRow{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    h1{margin:0;font-size:22px;letter-spacing:.2px}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      user-select:none;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(106,166,255,.15)}
+
+    main{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px 28px;
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px){
+      main{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardHeader{
+      padding: 16px 16px 12px;
+      background: rgba(0,0,0,.18);
+      border-bottom: 1px solid var(--border);
+    }
+    .cardHeader h2{margin:0;font-size:15px}
+    .cardHeader p{margin:6px 0 0;color:var(--muted);font-size:12px}
+
+    .cardBody{padding: 14px 16px 16px;}
+
+    label{display:block;color:var(--muted);font-size:12px;margin: 10px 0 6px}
+    input[type="text"], select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      outline:none;
+    }
+    input[type="text"]::placeholder{color: rgba(232,236,255,.45)}
+
+    .row{display:flex; gap:10px}
+    .row > *{flex:1}
+
+    .radioWrap{display:flex;gap:10px;flex-wrap:wrap}
+    .radio{
+      flex:1;
+      min-width: 120px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding: 10px 10px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .radio input{accent-color: var(--accent)}
+    .radio strong{font-size:13px}
+    .radio span{font-size:11px;color:var(--muted)}
+
+    .btnRow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    button{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 12px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 650;
+    }
+    button:hover{border-color: rgba(255,255,255,.22)}
+    .primary{background: rgba(106,166,255,.18); border-color: rgba(106,166,255,.40)}
+    .danger{background: rgba(255,93,108,.14); border-color: rgba(255,93,108,.35)}
+
+    .toolbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,.12);
+    }
+    .search{
+      flex:1;
+      min-width: 240px;
+    }
+    .meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+
+    table{width:100%; border-collapse:separate; border-spacing:0}
+    thead th{
+      text-align:left;
+      font-size:12px;
+      color: var(--muted);
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      position:sticky;
+      top:0;
+      z-index:2;
+    }
+    tbody td{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      vertical-align:top;
+      font-size: 13px;
+    }
+    tbody tr:hover td{background: rgba(255,255,255,.02)}
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+    }
+    .tag.ok{border-color: rgba(71,209,138,.35); background: rgba(71,209,138,.10)}
+    .tag.accent{border-color: rgba(106,166,255,.40); background: rgba(106,166,255,.12)}
+    .tag.warn{border-color: rgba(255,207,87,.35); background: rgba(255,207,87,.10)}
+    .tag.muted{color: rgba(232,236,255,.55)}
+
+    .actions{display:flex; gap:8px; flex-wrap:wrap}
+    .mini{
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .empty{
+      padding: 26px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align:center;
+    }
+
+    /* modal */
+    .modalOverlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal{
+      width: min(560px, 100%);
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal .cardBody{background: rgba(255,255,255,.02)}
+    .modalOverlay.show{display:flex}
+
+    .hint{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer{
+      padding: 10px 16px 0;
+      color: rgba(232,236,255,.45);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="titleRow">
+      <div>
+        <h1>Brinquedoteca — Sistema de Cadastro</h1>
+        <div class="sub">Cadastre, pesquise e edite crianças. O tipo de entrada (Gratuito/Oficina/Combo) <b>zera automaticamente quando o dia vira</b>.</div>
+      </div>
+      <div class="pill" title="O sistema usa o armazenamento do navegador (localStorage).">
+        <span class="dot"></span>
+        <span id="todayPill">Carregando data…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- cadastro -->
+    <section class="card">
+      <div class="cardHeader">
+        <h2>Novo cadastro</h2>
+        <p>Preencha e clique em <b>Salvar</b>. Depois, qualquer pessoa pode editar na lista.</p>
+      </div>
+      <div class="cardBody">
+        <form id="createForm" autocomplete="off">
+          <label for="childName">Nome da criança</label>
+          <input id="childName" type="text" placeholder="Ex.: Maria Clara" required />
+
+          <label for="responsible">Responsável</label>
+          <input id="responsible" type="text" placeholder="Ex.: João (pai), Ana (mãe)" required />
+
+          <label>Pode descer a escada sozinho?</label>
+          <div class="radioWrap">
+            <label class="radio">
+              <input type="radio" name="stairs" value="sim" required />
+              <div>
+                <strong>Sim</strong><br/>
+                <span>Permite descer sozinho</span>
+              </div>
+            </label>
+            <label class="radio">
+              <input type="radio" name="stairs" value="nao" required />
+              <div>
+                <strong>Não</strong><br/>
+                <span>Precisa de acompanhamento</span>
+              </div>
+            </label>
+          </div>
+
+          <label>Entrada de hoje</label>
+          <div class="radioWrap">
+            <label class="radio">
+              <input type="radio" name="entry" value="gratuito" required />
+              <div>
+                <strong>Gratuito</strong><br/>
+                <span>Parte gratuita</span>
+              </div>
+            </label>
+            <label class="radio">
+              <input type="radio" name="entry" value="oficina" required />
+              <div>
+                <strong>Oficina</strong><br/>
+                <span>Atividade</span>
+              </div>
+            </label>
+            <label class="radio">
+              <input type="radio" name="entry" value="combo" required />
+              <div>
+                <strong>Combo</strong><br/>
+                <span>Pacote</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="btnRow">
+            <button class="primary" type="submit">Salvar cadastro</button>
+            <button id="wipeAll" class="danger" type="button">Apagar tudo</button>
+          </div>
+
+          <div class="hint">Dica: funciona em qualquer PC/Tablet com navegador. Para várias pessoas usarem no mesmo lugar, use o mesmo computador (ou adapte para um banco de dados depois).</div>
+        </form>
+      </div>
+      <div class="footer">Versão local (sem login). Dados ficam salvos no navegador deste dispositivo.</div>
+    </section>
+
+    <!-- lista -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="search">
+          <input id="search" type="text" placeholder="Pesquisar por nome da criança ou responsável…" />
+        </div>
+        <div class="meta">
+          <div class="badge"><span>Cadastros:</span> <b id="count">0</b></div>
+          <div class="badge"><span>Hoje:</span> <b id="today">—</b></div>
+        </div>
+      </div>
+
+      <div style="max-height: 560px; overflow:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%">Criança</th>
+              <th style="width: 22%">Responsável</th>
+              <th style="width: 18%">Escada</th>
+              <th style="width: 16%">Entrada (hoje)</th>
+              <th style="width: 18%">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="empty" style="display:none;">Nenhum cadastro encontrado.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- modal edição -->
+  <div id="modalOverlay" class="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="cardHeader">
+        <h2 id="modalTitle">Editar cadastro</h2>
+        <p>Alterações são salvas para todo mundo que usar este mesmo navegador/dispositivo.</p>
+      </div>
+      <div class="cardBody">
+        <form id="editForm" autocomplete="off">
+          <input id="editId" type="hidden" />
+
+          <label for="editChildName">Nome da criança</label>
+          <input id="editChildName" type="text" required />
+
+          <label for="editResponsible">Responsável</label>
+          <input id="editResponsible" type="text" required />
+
+          <label>Pode descer a escada sozinho?</label>
+          <div class="radioWrap">
+            <label class="radio">
+              <input type="radio" name="editStairs" value="sim" required />
+              <div><strong>Sim</strong><br/><span>Permite descer sozinho</span></div>
+            </label>
+            <label class="radio">
+              <input type="radio" name="editStairs" value="nao" required />
+              <div><strong>Não</strong><br/><span>Precisa de acompanhamento</span></div>
+            </label>
+          </div>
+
+          <label>Entrada de hoje</label>
+          <div class="radioWrap">
+            <label class="radio">
+              <input type="radio" name="editEntry" value="gratuito" required />
+              <div><strong>Gratuito</strong><br/><span>Parte gratuita</span></div>
+            </label>
+            <label class="radio">
+              <input type="radio" name="editEntry" value="oficina" required />
+              <div><strong>Oficina</strong><br/><span>Atividade</span></div>
+            </label>
+            <label class="radio">
+              <input type="radio" name="editEntry" value="combo" required />
+              <div><strong>Combo</strong><br/><span>Pacote</span></div>
+            </label>
+          </div>
+
+          <div class="btnRow">
+            <button class="primary" type="submit">Salvar alterações</button>
+            <button id="closeModal" type="button">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!-- Supabase client (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // ======================
+  // 1) CONFIGURE AQUI
+  // ======================
+  // Cole aqui os dados do seu projeto Supabase:
+  // Project URL: Settings > API > Project URL
+  // anon key:   Settings > API > Project API keys > anon public
+  const SUPABASE_URL = "https://eyxrfbnrosgxfowmhnec.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5eHJmYm5yb3NneGZvd21obmVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2ODkyODksImV4cCI6MjA4NzI2NTI4OX0.mVFrR9Ncr4A-SMo7v2mr1ljFvXk2kCSkfg6pkcN001Y";
+
+  // Nome da tabela no Supabase
+  const TABLE = "cadastros";
+
+  const $ = (id) => document.getElementById(id);
+
+  const todayISO = () => {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,"0");
+    const dd = String(d.getDate()).padStart(2,"0");
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  const formatBR = (iso) => {
+    const [y,m,d] = iso.split("-");
+    return `${d}/${m}/${y}`;
+  };
+
+  function escapeHTML(str){
+    return (str || "").toString()
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  function getChecked(name){
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : "";
+  }
+
+  function setChecked(name, value){
+    const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if(el) el.checked = true;
+  }
+
+  function norm(s){
+    return (s || "").toString().trim().toLowerCase();
+  }
+
+  function tagForEntry(value){
+    if(!value) return {cls:"muted", text:"(não definido)"};
+    if(value === "gratuito") return {cls:"ok", text:"Gratuito"};
+    if(value === "oficina") return {cls:"accent", text:"Oficina"};
+    if(value === "combo") return {cls:"warn", text:"Combo"};
+    return {cls:"muted", text:value};
+  }
+
+  function stairsLabel(v){
+    return v === "sim" ? "Pode descer sozinho" : "Não pode descer sozinho";
+  }
+
+  // ======================
+  // SUPABASE
+  // ======================
+  if(!SUPABASE_URL.includes("http") || SUPABASE_ANON_KEY.startsWith("COLE_")){
+    // Mostra uma dica se ainda não configurou
+    console.warn("Configure SUPABASE_URL e SUPABASE_ANON_KEY no código.");
+  }
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  async function fetchAll(){
+    // Busca tudo (e já ordena por nome)
+    const { data, error } = await supabase
+      .from(TABLE)
+      .select("id, child_name, responsible, stairs_alone, entry_today, entry_date")
+      .order("child_name", { ascending: true });
+
+    if(error){
+      console.error(error);
+      alert("Erro ao buscar cadastros. Veja o console (F12).
+
+Detalhes: " + error.message);
+      return [];
+    }
+
+    // Regra do reset diário (no CLIENTE):
+    // Se entry_date não for hoje, a entrada fica vazia para exibição.
+    const today = todayISO();
+    return (data || []).map(r => ({
+      id: r.id,
+      childName: r.child_name,
+      responsible: r.responsible,
+      stairsAlone: r.stairs_alone,
+      entryToday: (r.entry_date === today) ? (r.entry_today || "") : "",
+      entryDate: r.entry_date || ""
+    }));
+  }
+
+  async function insertOne(payload){
+    const { error } = await supabase
+      .from(TABLE)
+      .insert([payload]);
+
+    if(error){
+      console.error(error);
+      alert("Erro ao salvar cadastro. Veja o console (F12).
+
+Detalhes: " + error.message);
+      return false;
+    }
+    return true;
+  }
+
+  async function updateOne(id, payload){
+    const { error } = await supabase
+      .from(TABLE)
+      .update(payload)
+      .eq("id", id);
+
+    if(error){
+      console.error(error);
+      alert("Erro ao atualizar cadastro. Veja o console (F12).
+
+Detalhes: " + error.message);
+      return false;
+    }
+    return true;
+  }
+
+  async function deleteOne(id){
+    const { error } = await supabase
+      .from(TABLE)
+      .delete()
+      .eq("id", id);
+
+    if(error){
+      console.error(error);
+      alert("Erro ao excluir cadastro. Veja o console (F12).
+
+Detalhes: " + error.message);
+      return false;
+    }
+    return true;
+  }
+
+  // ======================
+  // UI / MODAL
+  // ======================
+  function openModal(){
+    $("modalOverlay").classList.add("show");
+    $("modalOverlay").setAttribute("aria-hidden","false");
+  }
+
+  function closeModal(){
+    $("modalOverlay").classList.remove("show");
+    $("modalOverlay").setAttribute("aria-hidden","true");
+    $("editForm").reset();
+  }
+
+  let CACHE = []; // dados atuais em memória
+
+  async function render(){
+    const t = todayISO();
+    $("today").textContent = formatBR(t);
+    $("todayPill").textContent = `Hoje: ${formatBR(t)}`;
+
+    const q = norm($("search").value);
+    const filtered = !q ? CACHE : CACHE.filter(r =>
+      norm(r.childName).includes(q) || norm(r.responsible).includes(q)
+    );
+
+    $("count").textContent = String(CACHE.length);
+
+    const tbody = $("tbody");
+    tbody.innerHTML = "";
+
+    if(filtered.length === 0){
+      $("empty").style.display = "block";
+      return;
+    }
+    $("empty").style.display = "none";
+
+    filtered.forEach(r => {
+      const tr = document.createElement("tr");
+      const entry = tagForEntry(r.entryToday);
+      tr.innerHTML = `
+        <td><b>${escapeHTML(r.childName)}</b></td>
+        <td>${escapeHTML(r.responsible)}</td>
+        <td><span class="tag">${stairsLabel(r.stairsAlone)}</span></td>
+        <td><span class="tag ${entry.cls}">${entry.text}</span></td>
+        <td>
+          <div class="actions">
+            <button class="mini" data-action="edit" data-id="${r.id}">Editar</button>
+            <button class="mini danger" data-action="delete" data-id="${r.id}">Excluir</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function reload(){
+    CACHE = await fetchAll();
+    await render();
+  }
+
+  // ======================
+  // EVENTS
+  // ======================
+  $("createForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const childName = $("childName").value.trim();
+    const responsible = $("responsible").value.trim();
+    const stairsAlone = getChecked("stairs");
+    const entryToday = getChecked("entry");
+
+    if(!childName || !responsible || !stairsAlone || !entryToday) return;
+
+    const ok = await insertOne({
+      child_name: childName,
+      responsible,
+      stairs_alone: stairsAlone,
+      entry_today: entryToday,
+      entry_date: todayISO()
+    });
+
+    if(ok){
+      e.target.reset();
+      await reload();
+      $("childName").focus();
+    }
+  });
+
+  $("search").addEventListener("input", render);
+
+  $("tbody").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if(!btn) return;
+
+    const id = btn.getAttribute("data-id");
+    const action = btn.getAttribute("data-action");
+
+    if(action === "delete"){
+      const ok = confirm("Tem certeza que deseja excluir este cadastro?");
+      if(!ok) return;
+      const done = await deleteOne(id);
+      if(done) await reload();
+      return;
+    }
+
+    if(action === "edit"){
+      const r = CACHE.find(x => x.id === id);
+      if(!r) return;
+
+      $("editId").value = r.id;
+      $("editChildName").value = r.childName;
+      $("editResponsible").value = r.responsible;
+      setChecked("editStairs", r.stairsAlone);
+      if(r.entryToday){
+        setChecked("editEntry", r.entryToday);
+      }
+
+      openModal();
+      $("editChildName").focus();
+    }
+  });
+
+  $("editForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const id = $("editId").value;
+    const childName = $("editChildName").value.trim();
+    const responsible = $("editResponsible").value.trim();
+    const stairsAlone = getChecked("editStairs");
+    const entryToday = getChecked("editEntry");
+
+    if(!id || !childName || !responsible || !stairsAlone || !entryToday) return;
+
+    const ok = await updateOne(id, {
+      child_name: childName,
+      responsible,
+      stairs_alone: stairsAlone,
+      entry_today: entryToday,
+      entry_date: todayISO()
+    });
+
+    if(ok){
+      closeModal();
+      await reload();
+    }
+  });
+
+  $("closeModal").addEventListener("click", closeModal);
+  $("modalOverlay").addEventListener("click", (e) => {
+    if(e.target === $("modalOverlay")) closeModal();
+  });
+
+  // "Apagar tudo" em modo compartilhado é perigoso.
+  // Vou manter, mas com 2 confirmações.
+  $("wipeAll").addEventListener("click", async () => {
+    const ok1 = confirm("Isso vai apagar TODOS os cadastros no banco (para todo mundo). Continuar?");
+    if(!ok1) return;
+    const ok2 = confirm("Confirma de novo: apagar tudo MESMO?");
+    if(!ok2) return;
+
+    // Deleta tudo (sem filtro) — cuidado.
+    // Algumas políticas podem bloquear; se bloquear, remova este botão.
+    const { error } = await supabase.from(TABLE).delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    if(error){
+      console.error(error);
+      alert("Não foi possível apagar tudo (talvez por políticas de segurança).
+
+Detalhes: " + error.message);
+      return;
+    }
+    await reload();
+  });
+
+  // Realtime (atualiza quando alguém mexe)
+  let channel;
+  function startRealtime(){
+    if(channel) supabase.removeChannel(channel);
+    channel = supabase
+      .channel("cadastros-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: TABLE },
+        () => { reload(); }
+      )
+      .subscribe();
+  }
+
+  // Init
+  reload();
+  startRealtime();
+
+  // Se o dia virar com a página aberta, só re-render (a regra do reset é no display)
+  setInterval(() => {
+    render();
+  }, 20_000);
+})();
+</script>
+</body>
+</html>
